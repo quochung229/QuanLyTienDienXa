@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using ClosedXML.Excel;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -471,6 +472,163 @@ namespace QuanLyTienDienXa.GUI
                     MessageBoxIcon.Error
                 );
             }
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(txtMaHoaDon.Text))
+                {
+                    MessageBox.Show(
+                        "Vui lòng chọn hóa đơn cần xuất.",
+                        "Thông báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                    return;
+                }
+
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "Excel Workbook|*.xlsx";
+                saveFileDialog.Title = "Lưu hóa đơn";
+                saveFileDialog.FileName = "HoaDon_" + txtMaHoaDon.Text + ".xlsx";
+
+                if (saveFileDialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                using (XLWorkbook workbook = new XLWorkbook())
+                {
+                    var ws = workbook.Worksheets.Add("HoaDon");
+
+                    
+                    ws.Cell("A1").Value = "HÓA ĐƠN TIỀN ĐIỆN";
+                    ws.Range("A1:E1").Merge();
+                    ws.Cell("A1").Style.Font.Bold = true;
+                    ws.Cell("A1").Style.Font.FontSize = 16;
+                    ws.Cell("A1").Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    ws.Cell("A2").Value = "Hệ thống quản lý tiền điện xã";
+                    ws.Range("A2:E2").Merge();
+                    ws.Cell("A2").Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+
+                    int row = 4;
+
+                    ws.Cell(row, 1).Value = "Mã hóa đơn:";
+                    ws.Cell(row, 2).Value = txtMaHoaDon.Text;
+
+                    ws.Cell(row, 4).Value = "Trạng thái:";
+                    ws.Cell(row, 5).Value = txtTrangThai.Text;
+
+                    row++;
+
+                    ws.Cell(row, 1).Value = "Khách hàng:";
+                    ws.Cell(row, 2).Value = txtKhachHang.Text;
+
+                    ws.Cell(row, 4).Value = "Mã hợp đồng:";
+                    ws.Cell(row, 5).Value = txtMaHD.Text;
+
+                    row++;
+
+                   
+
+                    ws.Cell(row, 1).Value = "Số điện tiêu thụ:";
+                    ws.Cell(row, 2).Value = txtSoDien.Text + " kWh";
+
+                    row += 2;
+
+                 
+                    ws.Cell(row, 1).Value = "CHI TIẾT TÍNH TIỀN";
+                    ws.Range(row, 1, row, 5).Merge();
+                    ws.Cell(row, 1).Style.Font.Bold = true;
+                    ws.Cell(row, 1).Style.Fill.BackgroundColor = XLColor.LightBlue;
+
+                    row++;
+
+                    ws.Cell(row, 1).Value = "Bậc";
+                    ws.Cell(row, 2).Value = "Mã bậc giá";
+                    ws.Cell(row, 3).Value = "Số kWh tính";
+                    ws.Cell(row, 4).Value = "Đơn giá";
+                    ws.Cell(row, 5).Value = "Thành tiền";
+
+                    ws.Range(row, 1, row, 5).Style.Font.Bold = true;
+                    ws.Range(row, 1, row, 5).Style.Fill.BackgroundColor = XLColor.LightGray;
+                    ws.Range(row, 1, row, 5).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+
+                    row++;
+
+                    foreach (DataGridViewRow dgvRow in dgvCTHoaDon.Rows)
+                    {
+                        if (dgvRow.IsNewRow) continue;
+
+                        ws.Cell(row, 1).Value = dgvRow.Cells["Bac"].Value?.ToString();
+                        ws.Cell(row, 2).Value = dgvRow.Cells["MaBacGia"].Value?.ToString();
+
+                        ws.Cell(row, 3).Value = Convert.ToInt32(dgvRow.Cells["SoKWhTinh"].Value);
+                        ws.Cell(row, 4).Value = Convert.ToDecimal(dgvRow.Cells["DonGia"].Value);
+                        ws.Cell(row, 5).Value = Convert.ToDecimal(dgvRow.Cells["ThanhTien"].Value);
+
+                        ws.Cell(row, 4).Style.NumberFormat.Format = "#,##0";
+                        ws.Cell(row, 5).Style.NumberFormat.Format = "#,##0";
+
+                        row++;
+                    }
+
+                    row++;
+
+                    // ==========================
+                    // TỔNG TIỀN
+                    // ==========================
+                    ws.Cell(row, 4).Value = "Tiền điện:";
+                    ws.Cell(row, 5).Value = ParseMoney(txtTienDien.Text);
+                    ws.Cell(row, 5).Style.NumberFormat.Format = "#,##0";
+
+                    row++;
+
+                    ws.Cell(row, 4).Value = "Tiền thuế:";
+                    ws.Cell(row, 5).Value = ParseMoney(txtTienThue.Text);
+                    ws.Cell(row, 5).Style.NumberFormat.Format = "#,##0";
+
+                    row++;
+
+                    ws.Cell(row, 4).Value = "Tổng tiền:";
+                    ws.Cell(row, 5).Value = ParseMoney(txtTongTien.Text);
+                    ws.Cell(row, 4).Style.Font.Bold = true;
+                    ws.Cell(row, 5).Style.Font.Bold = true;
+                    ws.Cell(row, 5).Style.NumberFormat.Format = "#,##0";
+
+                    row += 2;
+
+                    ws.Cell(row, 1).Value = "Ngày xuất:";
+                    ws.Cell(row, 2).Value = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+
+                  
+                    ws.Columns().AdjustToContents();
+
+                    ws.RangeUsed().Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    ws.RangeUsed().Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                    workbook.SaveAs(saveFileDialog.FileName);
+                }
+
+                MessageBox.Show(
+                    "Xuất hóa đơn Excel thành công!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Lỗi xuất Excel",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+
         }
     }
 }

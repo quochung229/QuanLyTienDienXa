@@ -35,14 +35,16 @@ namespace QuanLyTienDienXa.GUI
         }
         private void LoadComboHopDong()
             {
-                string sql = @"
+
+            string sql = @"
             SELECT MaHD 
             FROM HopDongDien
             WHERE TrangThai = 'DANG_HIEU_LUC'";
 
-                cbHopDong.DataSource = DatabaseHelper.ExecuteQuery(sql);
-                cbHopDong.DisplayMember = "MaHD";
-                cbHopDong.ValueMember = "MaHD";
+            cbHopDong.DataSource = DatabaseHelper.ExecuteQuery(sql);
+            cbHopDong.DisplayMember = "MaHD";
+            cbHopDong.ValueMember = "MaHD";
+
         }
         private void LoadTinhTrang()
         {
@@ -56,7 +58,18 @@ namespace QuanLyTienDienXa.GUI
             cbTinhTrang.SelectedIndex = 0;
         }
 
-        private void btnThem_Click(object sender, EventArgs e)
+
+        private void cbTinhTrang_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            dgvCongTo.DataSource = bus.Search(txtTimKiem.Text);
+        }
+
+        private void btnThem_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -78,27 +91,24 @@ namespace QuanLyTienDienXa.GUI
                 MessageBox.Show(ex.Message);
             }
 
-
         }
 
-        private void btnSua_Click(object sender, EventArgs e)
+        private void btnSua_Click_1(object sender, EventArgs e)
         {
+
             bus.Update(
-                    txtMaCT.Text,
-                    txtLoaiCT.Text,
-                    dtNgayLap.Value,
-                    int.Parse(txtChiSoBanDau.Text),
-                    cbTinhTrang.Text,
-                    txtSerial.Text
-                );
-
-            MessageBox.Show("Cập nhật thành công");
-            LoadData();
-
+                txtMaCT.Text,
+                cbHopDong.SelectedValue.ToString(),
+                txtLoaiCT.Text,
+                dtNgayLap.Value,
+                int.Parse(txtChiSoBanDau.Text),
+                cbTinhTrang.Text,
+                txtSerial.Text
+            );
 
         }
 
-        private void btnNgung_Click(object sender, EventArgs e)
+        private void btnNgung_Click_1(object sender, EventArgs e)
         {
             if (MessageBox.Show("Ngừng công tơ?", "Xác nhận",
                     MessageBoxButtons.YesNo) == DialogResult.Yes)
@@ -107,9 +117,15 @@ namespace QuanLyTienDienXa.GUI
                 LoadData();
             }
 
+
         }
 
-        private void dgvCongTo_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void btnLamMoi_Click_1(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
+        private void dgvCongTo_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
             int i = e.RowIndex;
 
@@ -123,22 +139,6 @@ namespace QuanLyTienDienXa.GUI
                 cbTinhTrang.Text = dgvCongTo.Rows[i].Cells["TinhTrang"].Value.ToString();
                 txtSerial.Text = dgvCongTo.Rows[i].Cells["SoSerial"].Value.ToString();
             }
-
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            dgvCongTo.DataSource = bus.Search(txtTimKiem.Text);
-        }
-
-        private void btnLamMoi_Click(object sender, EventArgs e)
-        {
-            LoadData();
-        }
-
-        private void cbTinhTrang_SelectedIndexChanged(object sender, EventArgs e)
-        {
 
         }
     }

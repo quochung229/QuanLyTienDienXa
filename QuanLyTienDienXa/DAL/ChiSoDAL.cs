@@ -52,17 +52,17 @@ namespace QuanLyTienDienXa.DAL
         public int GetChiSoCuTuDong(string maCT, int thang, int nam, string khungGio)
         {
             string sql = @"
-        SELECT TOP 1 ct.ChiSoMoi
-        FROM CT_ChiSoDien ct
-        JOIN ChiSoDien cs ON ct.MaChiSo = cs.MaChiSo
-        WHERE cs.MaCT = @MaCT
-          AND ct.KhungGio = @KhungGio
-          AND (
-                (cs.Nam = @Nam AND cs.Thang = @Thang - 1)
-                OR
-                (@Thang = 1 AND cs.Nam = @Nam - 1 AND cs.Thang = 12)
-              )
-        ORDER BY cs.Nam DESC, cs.Thang DESC";
+            SELECT TOP 1 ct.ChiSoMoi
+            FROM CT_ChiSoDien ct
+            JOIN ChiSoDien cs ON ct.MaChiSo = cs.MaChiSo
+            WHERE cs.MaCT = @MaCT
+              AND ct.KhungGio = @KhungGio
+              AND (
+                    (cs.Nam = @Nam AND cs.Thang = @Thang - 1)
+                    OR
+                    (@Thang = 1 AND cs.Nam = @Nam - 1 AND cs.Thang = 12)
+                  )
+            ORDER BY cs.Nam DESC, cs.Thang DESC";
 
             SqlParameter[] p =
             {
@@ -96,6 +96,7 @@ namespace QuanLyTienDienXa.DAL
 
             return Convert.ToInt32(csbd);
         }
+       
 
     }
 

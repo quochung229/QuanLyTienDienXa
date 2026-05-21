@@ -183,6 +183,49 @@ namespace QuanLyTienDienXa.GUI
             };
         }
 
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+
+            dgvBangGia.DataSource = bus.SearchBangGia(txtTimKiem.Text.Trim());
+            DinhDangBangGia();
+
+        }
+
+
+        private void DinhDangBangGia()
+        {
+            if (dgvBangGia.Columns.Count == 0) return;
+
+            dgvBangGia.Columns["MaBangGia"].HeaderText = "Mã bảng giá";
+            dgvBangGia.Columns["TenBangGia"].HeaderText = "Tên bảng giá";
+            dgvBangGia.Columns["MucDichSD"].HeaderText = "Mục đích";
+            dgvBangGia.Columns["KieuTinhGia"].HeaderText = "Kiểu tính";
+            dgvBangGia.Columns["NgayApDung"].HeaderText = "Ngày áp dụng";
+            dgvBangGia.Columns["NgayKetThuc"].HeaderText = "Ngày kết thúc";
+            dgvBangGia.Columns["TrangThai"].HeaderText = "Trạng thái";
+        }
+        private void DinhDangBacGia()
+        {
+            if (dgvBacGia.Columns.Count == 0) return;
+
+            dgvBacGia.Columns["MaBacGia"].HeaderText = "Mã bậc giá";
+            dgvBacGia.Columns["MaBangGia"].HeaderText = "Mã bảng giá";
+            dgvBacGia.Columns["Bac"].HeaderText = "Bậc";
+            dgvBacGia.Columns["TuKWh"].HeaderText = "Từ kWh";
+            dgvBacGia.Columns["DenKWh"].HeaderText = "Đến kWh";
+            dgvBacGia.Columns["CapDienAp"].HeaderText = "Cấp điện áp";
+            dgvBacGia.Columns["KhungGio"].HeaderText = "Khung giờ";
+            dgvBacGia.Columns["DonGia"].HeaderText = "Đơn giá";
+            dgvBacGia.Columns["DonGia"].DefaultCellStyle.Format = "N0";
+            dgvBacGia.Columns["TrangThai"].HeaderText = "Trạng thái";
+        }
+
+      
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
         private void btnThemBangGia_Click(object sender, EventArgs e)
         {
             try
@@ -215,11 +258,11 @@ namespace QuanLyTienDienXa.GUI
                 MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+
         }
 
         private void btnNgungBangGia_Click(object sender, EventArgs e)
         {
-
             try
             {
                 if (MessageBox.Show("Ngừng áp dụng bảng giá này?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes)
@@ -236,10 +279,9 @@ namespace QuanLyTienDienXa.GUI
                 MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-
         }
 
-        private void btnThemBacGia_Click(object sender, EventArgs e)
+        private void btnThemBacGia_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -253,7 +295,6 @@ namespace QuanLyTienDienXa.GUI
             {
                 MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
 
         }
 
@@ -272,10 +313,9 @@ namespace QuanLyTienDienXa.GUI
                 MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-
         }
 
-        private void btnNgungBac_Click(object sender, EventArgs e)
+        private void btnNgungBac_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -292,15 +332,6 @@ namespace QuanLyTienDienXa.GUI
             {
                 MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-
-        }
-
-        private void btnTimKiem_Click(object sender, EventArgs e)
-        {
-
-            dgvBangGia.DataSource = bus.SearchBangGia(txtTimKiem.Text.Trim());
-            DinhDangBangGia();
 
         }
 
@@ -328,10 +359,9 @@ namespace QuanLyTienDienXa.GUI
 
             LoadBacGiaTheoBangGia();
 
-
         }
 
-        private void dgvBacGia_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvBacGia_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
             int i = e.RowIndex;
 
@@ -353,34 +383,7 @@ namespace QuanLyTienDienXa.GUI
             bool trangThai = Convert.ToBoolean(row.Cells["TrangThai"].Value);
             cboTrangThaiBacGia.SelectedItem = trangThai ? "Đang áp dụng" : "Ngừng áp dụng";
 
-        }
-        private void DinhDangBangGia()
-        {
-            if (dgvBangGia.Columns.Count == 0) return;
 
-            dgvBangGia.Columns["MaBangGia"].HeaderText = "Mã bảng giá";
-            dgvBangGia.Columns["TenBangGia"].HeaderText = "Tên bảng giá";
-            dgvBangGia.Columns["MucDichSD"].HeaderText = "Mục đích";
-            dgvBangGia.Columns["KieuTinhGia"].HeaderText = "Kiểu tính";
-            dgvBangGia.Columns["NgayApDung"].HeaderText = "Ngày áp dụng";
-            dgvBangGia.Columns["NgayKetThuc"].HeaderText = "Ngày kết thúc";
-            dgvBangGia.Columns["TrangThai"].HeaderText = "Trạng thái";
         }
-        private void DinhDangBacGia()
-        {
-            if (dgvBacGia.Columns.Count == 0) return;
-
-            dgvBacGia.Columns["MaBacGia"].HeaderText = "Mã bậc giá";
-            dgvBacGia.Columns["MaBangGia"].HeaderText = "Mã bảng giá";
-            dgvBacGia.Columns["Bac"].HeaderText = "Bậc";
-            dgvBacGia.Columns["TuKWh"].HeaderText = "Từ kWh";
-            dgvBacGia.Columns["DenKWh"].HeaderText = "Đến kWh";
-            dgvBacGia.Columns["CapDienAp"].HeaderText = "Cấp điện áp";
-            dgvBacGia.Columns["KhungGio"].HeaderText = "Khung giờ";
-            dgvBacGia.Columns["DonGia"].HeaderText = "Đơn giá";
-            dgvBacGia.Columns["DonGia"].DefaultCellStyle.Format = "N0";
-            dgvBacGia.Columns["TrangThai"].HeaderText = "Trạng thái";
-        }
-
     }
 }

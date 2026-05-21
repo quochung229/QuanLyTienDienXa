@@ -33,7 +33,14 @@ namespace QuanLyTienDienXa.GUI
             dgvKhachHang.DataSource = bus.GetAll();
         }
 
-        private void btnThem_Click(object sender, EventArgs e)
+       
+        private void btnTimKiem_Click_1(object sender, EventArgs e)
+        {
+            dgvKhachHang.DataSource = bus.Search(txtTimKiem.Text);
+
+        }
+
+        private void btnThem_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -52,10 +59,9 @@ namespace QuanLyTienDienXa.GUI
                 MessageBox.Show(ex.Message);
             }
 
-
         }
 
-        private void btnSua_Click(object sender, EventArgs e)
+        private void btnSua_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -75,9 +81,15 @@ namespace QuanLyTienDienXa.GUI
             }
 
 
+
         }
 
-        private void btnNgungSuDung_Click(object sender, EventArgs e)
+        private void btnLamMoi_Click_1(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
+        private void btnNgungSuDung_Click_1(object sender, EventArgs e)
         {
             if (MessageBox.Show("Ngừng khách hàng?", "Xác nhận",
                             MessageBoxButtons.YesNo) == DialogResult.Yes)
@@ -86,20 +98,10 @@ namespace QuanLyTienDienXa.GUI
                 LoadData();
             }
 
-        }
-
-        private void btnTimKiem_Click(object sender, EventArgs e)
-        {
-            dgvKhachHang.DataSource = bus.Search(txtTimKiem.Text);
-        }
-
-        private void btnLamMoi_Click(object sender, EventArgs e)
-        {
-            LoadData();
 
         }
 
-        private void dgvKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvKhachHang_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
         {
             int i = e.RowIndex;
             if (i >= 0)
@@ -109,7 +111,6 @@ namespace QuanLyTienDienXa.GUI
                 txtDiaChi.Text = dgvKhachHang.Rows[i].Cells["DiaChi"].Value.ToString();
                 txtSDT.Text = dgvKhachHang.Rows[i].Cells["SDT"].Value.ToString();
             }
-
 
         }
     }

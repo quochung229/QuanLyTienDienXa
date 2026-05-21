@@ -127,14 +127,14 @@ namespace QuanLyTienDienXa.GUI
         private void StyleGrid()
         {
             dgvHopDong.ReadOnly = true;
-            dgvHopDong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+           
             dgvHopDong.MultiSelect = false;
             dgvHopDong.AllowUserToAddRows = false;
             dgvHopDong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             dgvHopDong.EnableHeadersVisualStyles = false;
-            dgvHopDong.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(0, 119, 182);
-            dgvHopDong.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvHopDong.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            dgvHopDong.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             dgvHopDong.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         }
 

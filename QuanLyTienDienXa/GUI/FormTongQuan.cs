@@ -76,5 +76,10 @@ namespace QuanLyTienDienXa.GUI
         {
 
         }
+
+        private void pnlCard1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

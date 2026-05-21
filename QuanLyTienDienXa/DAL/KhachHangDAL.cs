@@ -51,6 +51,21 @@ namespace QuanLyTienDienXa.DAL
 
         }
 
+        public bool IsPhoneExist(string sdt)
+        {
+            string sql = "SELECT COUNT(*) FROM KhachHang WHERE SDT = @SDT";
+
+
+            object result = DatabaseHelper.ExecuteScalar(
+                sql,
+                new SqlParameter[]
+                {
+                  new SqlParameter("@SDT", sdt)
+                }
+                );
+            return Convert.ToInt32(result) > 0;
+        }
+
         public int Update(KhachHangDTO kh)
         {
             string sql = @"

@@ -30,8 +30,7 @@ namespace QuanLyTienDienXa.GUI
             txtMaHoaDon.Clear();
             txtKhachHang.Clear();
             txtMaHD.Clear();
-            txtThangNam.Clear();
-            txtSoDien.Clear();
+            
             txtTongTien.Clear();
             txtTrangThai.Clear();
         }
@@ -59,8 +58,8 @@ namespace QuanLyTienDienXa.GUI
             txtMaHoaDon.ReadOnly = true;
             txtKhachHang.ReadOnly = true;
             txtMaHD.ReadOnly = true;
-            txtThangNam.ReadOnly = true;
-            txtSoDien.ReadOnly = true;
+         
+           
             txtTongTien.ReadOnly = true;
             txtTrangThai.ReadOnly = true;
         }
@@ -217,9 +216,7 @@ namespace QuanLyTienDienXa.GUI
 
             string thang = row.Cells["Thang"].Value.ToString();
             string nam = row.Cells["Nam"].Value.ToString();
-            txtThangNam.Text = thang + "/" + nam;
-
-            txtSoDien.Text = row.Cells["SoDienTieuThu"].Value.ToString();
+           
             txtTongTien.Text = FormatMoney(row.Cells["TongTien"].Value);
             txtTrangThai.Text = row.Cells["TrangThaiHienThi"].Value.ToString();
 
@@ -238,15 +235,12 @@ namespace QuanLyTienDienXa.GUI
             txtKhachHang.Text = row.Cells["TenChuHo"].Value.ToString();
             txtMaHD.Text = row.Cells["MaHD"].Value.ToString();
 
-            // Lịch sử thanh toán không lấy trực tiếp tháng/năm,
-            // nếu muốn hiển thị tháng/năm thì cần join thêm HoaDon.Thang, HoaDon.Nam trong DAL.
-            txtSoDien.Clear();
+           
 
             txtTongTien.Text = FormatMoney(row.Cells["SoTien"].Value);
             txtTrangThai.Text = row.Cells["TrangThai"].Value.ToString();
 
-            // Nếu muốn có tháng/năm trong lịch sử, xem phần ghi chú bên dưới.
-            txtThangNam.Clear();
+        
         }
         private void dgvHDCanTT_RowPrePaint(object sender, DataGridViewRowPrePaintEventArgs e)
         {

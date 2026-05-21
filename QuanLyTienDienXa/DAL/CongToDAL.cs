@@ -44,34 +44,44 @@ namespace QuanLyTienDienXa.DAL
 
             return DatabaseHelper.ExecuteNonQuery(sql, p);
         }
-
-
-
         public int Update(CongToDTO ct)
         {
             string sql = @"
-        UPDATE CongToDien
-        SET LoaiCT=@Loai,
-            NgayLapDat=@Ngay,
-            ChiSoBanDau=@ChiSo,
-            TinhTrang=@TinhTrang,
-            SoSerial=@Serial
-        WHERE MaCT=@Ma";
+            UPDATE CongToDien
+            SET LoaiCT=@Loai,
+                NgayLapDat=@Ngay,
+                ChiSoBanDau=@ChiSo,
+                TinhTrang=@TinhTrang,
+                SoSerial=@Serial
+            WHERE MaCT=@Ma";
 
             SqlParameter[] p =
             {
-        new SqlParameter("@Ma", ct.MaCT),
-        new SqlParameter("@Loai", ct.LoaiCT),
-        new SqlParameter("@Ngay", ct.NgayLapDat),
-        new SqlParameter("@ChiSo", ct.ChiSoBanDau),
-        new SqlParameter("@TinhTrang", ct.TinhTrang),
-        new SqlParameter("@Serial", ct.SoSerial)
-    };
+                new SqlParameter("@Ma", ct.MaCT),
+                new SqlParameter("@Loai", ct.LoaiCT),
+                new SqlParameter("@Ngay", ct.NgayLapDat),
+                new SqlParameter("@ChiSo", ct.ChiSoBanDau),
+                new SqlParameter("@TinhTrang", ct.TinhTrang),
+                new SqlParameter("@Serial", ct.SoSerial)
+            };
 
             return DatabaseHelper.ExecuteNonQuery(sql, p);
         }
 
+        public bool IsSerialExist(string serial)
+        {
+            string sql = "SELECT COUNT(*) FROM CongToDien WHERE SoSerial = @Serial";
 
+            object result = DatabaseHelper.ExecuteScalar(
+                sql,
+                new SqlParameter[]
+                {
+            new SqlParameter("@Serial", serial)
+                }
+            );
+
+            return Convert.ToInt32(result) > 0;
+        }
 
         public int Delete(string ma)
         {

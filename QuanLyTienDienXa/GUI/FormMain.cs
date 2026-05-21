@@ -22,8 +22,6 @@ namespace QuanLyTienDienXa.GUI
 
         private void FormMain_Load(object sender, EventArgs e)
         {
-
-
             btnTongQuan.IconChar = IconChar.ChartBar;
             btnKhachHang.IconChar = IconChar.Users;
             btnHopDong.IconChar = IconChar.FileContract;
@@ -53,7 +51,7 @@ namespace QuanLyTienDienXa.GUI
 
             PhanQuyen();
 
-            // ✅ Mặc định chọn Tổng quan
+          
             DoiMauMenu(btnTongQuan);
             OpenChildForm(new FormTongQuan(), btnTongQuan, "Tổng quan");
 

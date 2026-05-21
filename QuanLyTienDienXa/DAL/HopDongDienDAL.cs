@@ -34,7 +34,40 @@ namespace QuanLyTienDienXa.DAL
 
             return DatabaseHelper.ExecuteQuery(sql);
         }
+        public bool KhachHangCoHopDongHieuLuc(string maKH)
+        {
+                string sql = @"
+            SELECT COUNT(*)
+            FROM HopDongDien
+            WHERE MaKH = @MaKH
+              AND TrangThai = 'DANG_HIEU_LUC'";
 
+                SqlParameter[] p =
+                {
+            new SqlParameter("@MaKH", maKH)
+        };
+
+            int count = Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql, p));
+            return count > 0;
+        }
+        public bool KhachHangCoHopDongHieuLucKhac(string maKH, string maHD)
+        {
+            string sql = @"
+            SELECT COUNT(*)
+            FROM HopDongDien
+            WHERE MaKH = @MaKH
+              AND MaHD <> @MaHD
+              AND TrangThai = 'DANG_HIEU_LUC'";
+
+                SqlParameter[] p =
+                {
+            new SqlParameter("@MaKH", maKH),
+            new SqlParameter("@MaHD", maHD)
+        };
+
+            int count = Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql, p));
+            return count > 0;
+        }
         public DataTable Search(string keyword)
         {
             string sql = @"
